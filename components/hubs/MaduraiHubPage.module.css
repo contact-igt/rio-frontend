@@ -1,0 +1,6 @@
+.link {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--pink-deep);
+}

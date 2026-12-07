@@ -1,0 +1,29 @@
+/* The place name always has its own line, so it never starts at the end of
+   one line and carries on to the next while being typed. */
+.slot {
+  display: block;
+  white-space: nowrap;
+}
+
+.word::after {
+  content: "";
+  display: inline-block;
+  width: 0.06em;
+  height: 0.9em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: blink 0.9s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word::after {
+    display: none;
+  }
+}

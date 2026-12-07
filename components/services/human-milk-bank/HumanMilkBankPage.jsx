@@ -21,6 +21,14 @@ import styles from "./styles.module.css";
 const IMG = {
   "logo": "/assets/shared/riologov2.png",
   "banner": "/assets/shared/site-hero.png",
+  "hero-banner": "/assets/human-milk-bank/herobanner.png",
+  "overview-card": "/assets/human-milk-bank/overivewcard.png",
+  "infra1": "/assets/human-milk-bank/infra1.png",
+  "infra2": "/assets/human-milk-bank/infra2.png",
+  "infra3": "/assets/human-milk-bank/infra3.png",
+  "infra4": "/assets/human-milk-bank/infra4.png",
+  "service1": "/assets/human-milk-bank/service1.png",
+  "service2": "/assets/human-milk-bank/service2.png",
   "critical-care4": "/assets/human-milk-bank/human-milk-bank.png",
   "critical-care2": "/assets/human-milk-bank/diagnostic-suite.png",
   "expert-specialists": "/assets/human-milk-bank/specialist-team.png",
@@ -51,15 +59,17 @@ const NAV_TREATMENTS = [
 const HMB = {
   slug: "human-milk-bank",
   gallery: [
-    { img: "critical-care4", cap: "Human Milk Bank — pasteurisation unit" },
-    { img: "critical-care2", cap: "Sterile storage & cold chain" },
-    { img: "expert-specialists", cap: "Donor counselling room" },
-    { img: "Advanced-NICU", cap: "Linked NICU feeding support" },
+    { img: "infra1", cap: "Human Milk Bank — pasteurisation unit" },
+    { img: "infra2", cap: "Sterile storage & cold chain" },
+    { img: "infra3", cap: "Donor counselling room" },
+    { img: "infra4", cap: "Linked NICU feeding support" },
   ],
   eyebrow: "Human Milk Bank",
   title: "Safe donor milk, saving the smallest lives",
   lede: "Rio's Human Milk Bank provides safe, screened and pasteurised donor human milk for premature and critically ill newborns who can't be breastfed by their own mothers, available every single day.",
+  heroBanner: "hero-banner",
   heroImg: "critical-care4",
+  overviewImg: "overview-card",
   intro: [
     "Our state-of-the-art Human Milk Bank operates every day, providing safe, screened and pasteurised donor human milk for premature and critically ill newborns who cannot be breastfed by their own mothers.",
     "Stringent quality-control protocols, sterile storage systems and 24/7 power backup ensure the highest safety and nutritional standards, along with personalised guidance and counselling for both donor mothers and recipients.",
@@ -85,9 +95,9 @@ const HMB = {
     { q: "Is the milk bank always open?", a: "Yes, it operates every day of the year, so safe donor milk is available whenever a baby needs it." },
   ],
   related: [
-    { name: "NICU", slug: "nicu", img: "Advanced-NICU" },
-    { name: "High-Risk Pregnancy Care", slug: "high-risk-pregnancy", img: "maternity-care" },
-    { name: "Maternity Care", slug: "maternity", img: "newborn-care" },
+    { name: "NICU", slug: "nicu", img: "service2" },
+    { name: "High-Risk Pregnancy Care", slug: "high-risk-pregnancy", img: "service1" },
+    { name: "Maternity Care", slug: "maternity", img: "infra4" },
   ],
 };
 
@@ -129,7 +139,7 @@ function Logo({ footer = false }) {
 function Counter({ value }) {
   const m = value.match(/[\d,]+/); const target = m ? parseInt(m[0].replace(/,/g, ""), 10) : null;
   const suffix = m ? value.slice(m.index + m[0].length) : ""; const prefix = m ? value.slice(0, m.index) : "";
-  const [n, setN] = useState(target ? 0 : null); const ref = useRef(null);
+  const [n, setN] = useState(target); const ref = useRef(null);
   useEffect(() => { if (target == null) return; const el = ref.current; const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); const dur = 1300, s = performance.now(); const t = (x) => { const p = Math.min(1, (x - s) / dur); setN(Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(t); }; requestAnimationFrame(t); }, { threshold: 0.4 }); if (el) io.observe(el); return () => io.disconnect(); }, [target]);
   return <span ref={ref}>{target != null ? `${prefix}${n.toLocaleString()}${suffix}` : value}</span>;
 }
@@ -174,7 +184,7 @@ function HumanMilkBankPageContent({ service: s }) {
       <main>
         {/* hero */}
         <section className="shero">
-          <div className="shero-bg"><Img src={IMG.banner} alt={s.eyebrow} grad={0} /></div>
+          <div className="shero-bg"><Img src={IMG[s.heroBanner]} alt={s.eyebrow} grad={0} /></div>
           <div className="shero-veil" />
           <div className="shero-in">
             <Reveal>
@@ -203,7 +213,7 @@ function HumanMilkBankPageContent({ service: s }) {
                 </>
               )}
             </Reveal>
-            <Reveal delay={120}><Img src={IMG[s.heroImg]} alt={s.eyebrow} grad={1} className="frame" /></Reveal>
+            <Reveal delay={120}><Img src={IMG[s.overviewImg]} alt={s.eyebrow} grad={1} className="frame" /></Reveal>
           </div>
         </section>
 

@@ -12,6 +12,7 @@ import NavDoctors from "@/components/shared/NavDoctors";
 import TopStrip from "@/components/shared/TopStrip";
 import { APPOINTMENT_SERVICES, SITE_LINKS } from "@/data/site";
 import styles from "./styles.module.css";
+import TypewriterPlace from "./TypewriterPlace";
 /* ════════════════════════════════════════════════════════════════════════
    RIO CHILDREN'S HOSPITAL — HOME PAGE  ·  PARALLAX EDITION
 
@@ -394,7 +395,7 @@ function Counter({ value, light = false }) {
   const target = m ? parseInt(m[0].replace(/,/g, ""), 10) : null;
   const suffix = m ? value.slice(m.index + m[0].length) : "";
   const prefix = m ? value.slice(0, m.index) : "";
-  const [n, setN] = useState(target ? 0 : null);
+  const [n, setN] = useState(target);
   const ref = useRef(null);
   useEffect(() => {
     if (target == null) return;
@@ -683,13 +684,13 @@ export default function HomePage() {
             <Reveal>
               <Eyebrow>13 Years of Trusted Care</Eyebrow>
               <h1>
-                Trusted <span className="accent">Women</span> &amp; <span className="accent-children">Children’s</span> Hospital in South Tamil Nadu
+                Trusted <span className="accent">Women</span> &amp; <span className="accent-children">Children’s</span> Hospital&nbsp;in <TypewriterPlace />
               </h1>
               <p className="lede">
                 Home to South Tamil Nadu's only Level 3A NICU, offering{" "}
                 <span className="nowrap">High-Risk Pregnancy Care</span>, Fetal Medicine, PICU, Maternity
                 services and comprehensive Paediatric Super-Speciality care
-                across four branches.
+                across four branches in Madurai, Dindigul and Thanjavur.
               </p>
               <div className="hero-cta">
                 <a className="btn btn-coral" href="/book-appointment">
@@ -725,6 +726,15 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+
+        <nav className={styles.hubLinks} aria-label="Madurai hospitals">
+
+          <a className="btn btn-coral" href="/womens-hospital-madurai">Women's Hospital in Madurai</a>
+
+          <a className="btn btn-line" href="/childrens-hospital-madurai">Children's Hospital in Madurai</a>
+
+        </nav>
         <section className={`section ${styles.whyChooseBackground}`}>
           <span
             className={`blob blob-coral ${styles.homeBlobThree}`}

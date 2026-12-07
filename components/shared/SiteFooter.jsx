@@ -14,6 +14,10 @@ export default function SiteFooter() {
             Advanced women and child healthcare across Tamil Nadu combining
             medical expertise, modern facilities, and compassionate care.
           </p>
+          <ul>
+            <li><a href="/womens-hospital-madurai">Women's Hospital in Madurai</a></li>
+            <li><a href="/childrens-hospital-madurai">Children's Hospital in Madurai</a></li>
+          </ul>
         </div>
         <div>
           <h4>Treatments</h4>

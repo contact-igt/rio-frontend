@@ -45,7 +45,7 @@ function Reveal({ children, delay = 0, className = "", from = "bottom", as = "di
 
 /* ── Animated counter ────────────────────────────────────────── */
 function Counter({ target, suffix = "" }) {
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(target);
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
