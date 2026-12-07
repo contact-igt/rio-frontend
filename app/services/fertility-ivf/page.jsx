@@ -1,7 +1,8 @@
 import FertilityIvfPage from "@/components/services/fertility-ivf/FertilityIvfPage";
 
 export const metadata = {
-  title: "Fertility & IVF — Reproductive Health Care | Rio Children's Hospital",
+  alternates: { canonical: "/services/fertility-ivf" },
+  title: "Fertility & IVF Centre in Madurai | Rio",
   description: "Rio Children's Hospital offers IVF, hormonal fertility treatments, follicular studies and complete reproductive healthcare for couples on their journey to parenthood in Tamil Nadu.",
 };
 

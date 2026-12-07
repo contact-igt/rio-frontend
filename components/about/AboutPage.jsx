@@ -277,7 +277,7 @@ function Counter({ value, light = false }) {
   const usesLakhUnit = /\b(?:lakh|lac)\b/i.test(value);
   const target =
     baseTarget == null ? null : baseTarget * (usesLakhUnit ? 100000 : 1);
-  const [n, setN] = useState(target ? 0 : null);
+  const [n, setN] = useState(target);
   const ref = useRef(null);
   useEffect(() => {
     if (target == null) return;

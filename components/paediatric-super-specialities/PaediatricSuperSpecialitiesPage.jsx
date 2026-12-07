@@ -278,7 +278,7 @@ function Counter({ value }) {
   const target = m ? parseInt(m[0].replace(/,/g, ""), 10) : null;
   const suffix = m ? value.slice(m.index + m[0].length) : "";
   const prefix = m ? value.slice(0, m.index) : "";
-  const [n, setN] = useState(target ? 0 : null);
+  const [n, setN] = useState(target);
   const ref = useRef(null);
   useEffect(() => {
     if (target == null) return;
