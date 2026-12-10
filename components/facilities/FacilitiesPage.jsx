@@ -362,6 +362,7 @@ export default function FacilitiesPage() {
           <a href="/paediatric-super-specialities">Pediatric Super Specialities</a>
           <NavTreatments />
           <a href="/facilities" className="active">Facilities</a>
+          <a href="/blog">Blog</a>
           <a href="/contact">Contact</a>
         </nav>
         <div className="nav-cta">

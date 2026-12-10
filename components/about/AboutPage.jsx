@@ -463,6 +463,7 @@ export default function AboutPage() {
           </a>
           <NavTreatments />
           <a href="/facilities">Facilities</a>
+          <a href="/blog">Blog</a>
           <a href="/contact">Contact</a>
         </nav>
         <div className="nav-cta">

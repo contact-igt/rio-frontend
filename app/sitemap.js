@@ -1,4 +1,9 @@
 import { SITE_URL } from "@/lib/siteUrl";
+import { composeSitemap, fetchPublishedArticleEntries } from "@/lib/blogSitemap.mjs";
+
+// Rendered per request so an API outage is never frozen into a cached sitemap. Upstream article data is cached for an
+// hour by fetch(), so crawlers hitting this route do not translate into backend traffic.
+export const dynamic = "force-dynamic";
 
 const paths = [
   "",
@@ -26,8 +31,12 @@ const paths = [
   "/services/picu",
   "/services/vaccination",
   "/treatments",
+  "/blog",
 ];
 
-export default function sitemap() {
-  return paths.map((path) => ({ url: `${SITE_URL}${path}` }));
+export default async function sitemap() {
+  const articles = await fetchPublishedArticleEntries();
+  const { entries, warning } = composeSitemap({ siteUrl: SITE_URL, paths, articles });
+  if (warning) console.warn(`[sitemap] ${warning}`);
+  return entries;
 }
