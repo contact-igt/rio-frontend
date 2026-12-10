@@ -62,6 +62,9 @@ export default function MobileNav({
             View all treatments <ArrowRight size={14} style={{ display: "inline-block", verticalAlign: "middle" }} />
           </a>
         </details>
+        <a className="mnav-link" href="/blog" onClick={onClose}>
+          Blog
+        </a>
         <a className="mnav-link" href="/contact" onClick={onClose}>
           Contact
         </a>

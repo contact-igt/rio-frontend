@@ -1,4 +1,4 @@
-import { redirects } from "./lib/redirects.js";
+import { redirects } from "./lib/redirects.mjs";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

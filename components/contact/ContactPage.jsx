@@ -138,7 +138,7 @@ export default function ContactPage() {
         <Logo />
         <nav className="nav">
           <a href="/">Home</a><a href="/about">About</a>
-          <NavManagement /><NavDoctors /><a href="/paediatric-super-specialities">Pediatric Super Specialities</a><NavTreatments /><a href="/facilities">Facilities</a><a href="/contact" className="active">Contact</a>
+          <NavManagement /><NavDoctors /><a href="/paediatric-super-specialities">Pediatric Super Specialities</a><NavTreatments /><a href="/facilities">Facilities</a><a href="/blog">Blog</a><a href="/contact" className="active">Contact</a>
         </nav>
                 <div className="nav-cta">
           <a className="btn btn-line btn-sm" href="/book-vaccine">Book Vaccine</a>

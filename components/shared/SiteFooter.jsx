@@ -17,6 +17,7 @@ export default function SiteFooter() {
           <ul>
             <li><a href="/womens-hospital-madurai">Women's Hospital in Madurai</a></li>
             <li><a href="/childrens-hospital-madurai">Children's Hospital in Madurai</a></li>
+            <li><a href="/blog">Blog</a></li>
           </ul>
         </div>
         <div>
