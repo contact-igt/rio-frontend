@@ -5,6 +5,9 @@ import InternalLinkHandler from "../components/shared/InternalLinkHandler";
 import MobileCtaBar from "../components/shared/MobileCtaBar";
 import Script from "next/script";
 import { SITE_URL } from "@/lib/siteUrl";
+import EventPromotions from "../components/events/EventPromotions";
+import { EVENTS } from "../data/events";
+import { hasPotentialPromotion } from "../lib/events.mjs";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -65,6 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         <InternalLinkHandler />
+        <EventPromotions reserveTicker={hasPotentialPromotion(EVENTS, Date.now(), "ticker")} />
         {children}
         <MobileCtaBar />
         <a

@@ -32,6 +32,7 @@ const paths = [
   "/services/vaccination",
   "/treatments",
   "/blog",
+  "/news-and-achievements",
 ];
 
 export default async function sitemap() {

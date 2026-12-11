@@ -52,7 +52,6 @@ export function PlainArticle({ model }) {
       <div className={styles.narrow}>
         <Header header={model.header} />
         {model.html ? <Prose html={model.html} /> : null}
-        <NewsletterForm source="blog_article" variant="inline" />
       </div>
     </article>
   );
@@ -74,7 +73,6 @@ export function TemplateOneV2({ model }) {
         {blocks.feedback ? <FeedbackWidget slug={model.slug} prompt={blocks.feedback.prompt} /> : null}
         {blocks.share ? <Share title={header.title} /> : null}
         {blocks.disclaimer ? <Disclaimer text={blocks.disclaimer} /> : null}
-        <NewsletterForm source="blog_article" variant="inline" />
       </div>
     </article>
   );
@@ -102,7 +100,7 @@ export function TemplateTwo({ model }) {
         <aside className={styles.sideCol}>
           <TocList items={model.toc} />
           {sidebar ? <AppointmentCard heading={sidebar.heading} description={sidebar.description} actions={actions} /> : null}
-          <NewsletterForm source="blog_sidebar" variant="sidebar" heading={model.newsletter.heading} description={model.newsletter.description} placeholder={model.newsletter.placeholder} buttonLabel={model.newsletter.buttonLabel} />
+          {model.newsletter ? <NewsletterForm source="blog_sidebar" variant="sidebar" heading={model.newsletter.heading} description={model.newsletter.description} placeholder={model.newsletter.placeholder} buttonLabel={model.newsletter.buttonLabel} /> : null}
         </aside>
       </div>
     </article>
