@@ -3,7 +3,6 @@ import { SITE_LINKS } from "@/data/site";
 import { SORT_OPTIONS, listingHref } from "@/lib/blogApi.mjs";
 import BlogHeader from "./BlogHeader";
 import BlogCardImage from "./BlogCardImage";
-import NewsletterForm from "@/components/newsletter/NewsletterForm";
 import styles from "./styles.module.css";
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
@@ -112,9 +111,6 @@ export default function BlogListingPage({ result }) {
         </section>
         <section className={styles.listing}>
           <div className="wrap">{body}</div>
-        </section>
-        <section className={styles.subscribe}>
-          <div className="wrap"><NewsletterForm source="blog_listing" /></div>
         </section>
       </main>
       <SiteFooter />
