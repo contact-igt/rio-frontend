@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import styles from "./TypewriterPlace.module.css";
 
 // Madurai stays first: it is what the server renders and search engines read.
-const PLACES = ["Madurai", "Dindigul", "Thanjavur", "Tamil Nadu"];
+const PLACES = ["Madurai", "Dindigul", "Thanjavur", "South Tamil Nadu"];
 const TYPE_MS = 110;
 const DELETE_MS = 60;
 const HOLD_MS = 1800;
