@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import BlogArticlePage, { BlogArticleUnavailable } from "@/components/blog/BlogArticlePage";
-import { fetchBlogDetail, normalizeSlug } from "@/lib/blogApi.mjs";
-import { buildArticleModel } from "@/lib/blogArticle.mjs";
+import { fetchBlogDetail, fetchBlogList, normalizeSlug } from "@/lib/blogApi.mjs";
+import { buildArticleModel, needsPublicBlogSummaries } from "@/lib/blogArticle.mjs";
 import { buildArticleMetadata } from "@/lib/blogSeo.mjs";
 import { buildArticleJsonLd, serializeJsonLd } from "@/lib/blogJsonLd.mjs";
 import { SITE_URL } from "@/lib/siteUrl";
@@ -22,11 +22,16 @@ export default async function Page({ params }) {
     if (result.kind === "not_found") notFound();
     return <BlogArticleUnavailable slug={slug ?? ""} />;
   }
+  let publicData = {};
+  if (needsPublicBlogSummaries(result.article)) {
+    const summaries = await fetchBlogList({ page: 1, sort: "newest" }, { limit: 100 });
+    if (summaries.ok) publicData = { recentBlogs: summaries.items.map((item) => ({ ...item, image: null })) };
+  }
   const jsonLd = serializeJsonLd(buildArticleJsonLd(result.article, SITE_URL));
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <BlogArticlePage model={buildArticleModel(result.article)} />
+      <BlogArticlePage model={buildArticleModel(result.article, publicData)} />
     </>
   );
 }

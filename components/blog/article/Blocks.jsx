@@ -1,5 +1,8 @@
 import SafeImage from "./SafeImage";
 import ShareBar from "./ShareBar";
+import RelatedBlogsTabs from "./RelatedBlogsTabs";
+import { Check, Info, Quote } from "lucide-react";
+import { formatDate } from "@/lib/blogFormat.mjs";
 import styles from "./article.module.css";
 
 /** Sanitized HTML produced by lib/blogHtml.mjs (allowlist) — the only place article HTML is injected. */
@@ -12,7 +15,7 @@ export function Takeaways({ model, variant = "soft", columns = "one", id }) {
     <section id={id} className={styles.takeaways} data-variant={variant}>
       <h2>{model.heading}</h2>
       <ul data-columns={columns}>
-        {model.items.map((item, index) => <li key={index}><span aria-hidden="true">✓</span>{item}</li>)}
+        {model.items.map((item, index) => <li key={index}><Check size={18} strokeWidth={2.5} aria-hidden="true" />{item}</li>)}
       </ul>
     </section>
   );
@@ -61,13 +64,14 @@ export function Expert({ model, orientation = "horizontal", background = "soft",
   return (
     <section id={id} className={styles.expert} data-orientation={orientation} data-background={background}>
       <blockquote>
+        <Quote className={styles.quoteIcon} size={22} aria-hidden="true" />
         <p>“{model.quote}”</p>
       </blockquote>
       {model.name || model.role ? (
         <footer>
-          <div className={styles.avatar}>
-            {model.image ? <SafeImage image={model.image} alt={model.image.alt || model.name || "Medical expert"} /> : <span aria-hidden="true">{initials || "Dr"}</span>}
-          </div>
+          {model.image || model.name ? <div className={styles.avatar}>
+            {model.image ? <SafeImage image={model.image} alt={model.image.alt || model.name || "Medical expert"} /> : <span aria-hidden="true">{initials}</span>}
+          </div> : null}
           <div>
             {model.name ? <strong>{model.name}</strong> : null}
             {model.role ? <span>{model.role}</span> : null}
@@ -114,10 +118,10 @@ export function Faq({ model, layout = "accordion", defaultOpen = "first", id }) 
   return (
     <section id={id} className={styles.block}>
       <h2 className={styles.blockHeading}>{model.heading}</h2>
-      <div className={styles.faq}>
+      <div className={styles.faq} data-layout={layout}>
         {model.items.map((item, index) => (
           <details key={index} open={defaultOpen === "first" && index === 0}>
-            <summary>{item.question}</summary>
+            <summary><span>{item.question}</span><span className={styles.faqIcon} aria-hidden="true" /></summary>
             <p>{item.answer}</p>
           </details>
         ))}
@@ -129,20 +133,23 @@ export function Faq({ model, layout = "accordion", defaultOpen = "first", id }) 
 export function Disclaimer({ text, variant = "standard" }) {
   return (
     <aside className={styles.disclaimer} data-variant={variant}>
-      <strong>Medical disclaimer: </strong>{text}
+      <Info className={styles.disclaimerIcon} size={18} aria-hidden="true" />
+      <div><strong>Medical disclaimer: </strong>{text}</div>
     </aside>
   );
 }
 
-export function DataTable({ model, variant = "striped", headerStyle = "brand_sky", alignment = "left" }) {
+export function DataTable({ model, variant = "striped", headerStyle = "brand_sky", alignment = "left", maxRows = 50, maxColumns = 10 }) {
+  const headers = model.headers.slice(0, maxColumns);
+  const rows = model.rows.slice(0, maxRows).map((row) => row.slice(0, headers.length));
   return (
     <section className={styles.block}>
       {model.heading ? <h2 className={styles.blockHeading}>{model.heading}</h2> : null}
       {model.content ? <p className={styles.tableIntro}>{model.content}</p> : null}
       <div className={styles.tableWrap}>
         <table className={styles.table} data-variant={variant} data-header={headerStyle} data-align={alignment}>
-          <thead><tr>{model.headers.map((header, index) => <th key={index} scope="col">{header}</th>)}</tr></thead>
-          <tbody>{model.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody>
+          <thead><tr>{headers.map((header, index) => <th key={index} scope="col">{header}</th>)}</tr></thead>
+          <tbody>{rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>
     </section>
@@ -178,4 +185,36 @@ export function AppointmentCard({ heading, description, actions }) {
       </div>
     </section>
   );
+}
+
+export function BlogCategoryList({ items = [], heading = "Categories", maxItems = 8, showCount = false }) {
+  const categories = items.filter((item) => item && typeof item.name === "string" && item.name.trim()).slice(0, maxItems);
+  if (!categories.length) return null;
+  return <section className={styles.categoryList}>
+    <h2>{heading}</h2>
+    <ul>{categories.map((item) => <li key={item.slug || item.name}>
+      <span>{item.name}</span>{showCount && Number.isFinite(item.count) ? <span>{item.count}</span> : null}
+    </li>)}</ul>
+  </section>;
+}
+
+export function RelatedBlogList({ items = [], recentItems = [], relatedItems = [], mode = "recent", heading, maxItems = 4, showImage = true, showDate = true, currentSlug }) {
+  const valid = (list) => list.filter((item) => item && /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(item.slug || "") && item.slug !== currentSlug && item.title).slice(0, maxItems);
+  const recent = valid(recentItems);
+  const related = valid(relatedItems);
+  if (mode === "tabs") return <RelatedBlogsTabs recentItems={recent} relatedItems={related} heading={heading} showImage={showImage} showDate={showDate} />;
+  const sections = [[heading || (mode === "related" ? "Related articles" : "Recent articles"), valid(items)]];
+  if (!sections.some(([, articles]) => articles.length)) return null;
+  return <section className={styles.relatedBlogs}>
+    {heading && mode === "tabs" ? <h2>{heading}</h2> : null}
+    <div className={styles.relatedColumns}>
+      {sections.filter(([, articles]) => articles.length).map(([label, articles]) => <div key={label}>
+        {mode === "tabs" ? <h3>{label}</h3> : null}
+        <ul>{articles.map((item) => <li key={item.slug}>
+          {showImage && item.image ? <SafeImage image={item.image} alt={item.image.alt || ""} /> : null}
+          <div><a href={`/blog/${encodeURIComponent(item.slug)}`}>{item.title}</a>{showDate && item.publishedAt ? <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time> : null}</div>
+        </li>)}</ul>
+      </div>)}
+    </div>
+  </section>;
 }

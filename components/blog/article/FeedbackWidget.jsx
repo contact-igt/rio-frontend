@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ThumbsDown, ThumbsUp } from "lucide-react";
 import styles from "./feedback.module.css";
 
 const DEFAULT_PROMPT = "Was this article helpful?";
@@ -12,6 +13,21 @@ const MESSAGES = {
   invalid: "We couldn't record that answer. Please try again.",
 };
 const storageKey = (slug) => `rio:blog-feedback:${slug}`;
+const feedbackSubscribers = new Map();
+
+function subscribeAnswer(slug, callback) {
+  const listeners = feedbackSubscribers.get(slug) ?? new Set();
+  listeners.add(callback);
+  feedbackSubscribers.set(slug, listeners);
+  return () => {
+    listeners.delete(callback);
+    if (!listeners.size) feedbackSubscribers.delete(slug);
+  };
+}
+
+function publishAnswer(slug, answer) {
+  for (const callback of feedbackSubscribers.get(slug) ?? []) callback(answer);
+}
 
 function readRemembered(slug) {
   try {
@@ -35,7 +51,10 @@ export default function FeedbackWidget({ slug, prompt, showPrompt = true, showSu
   const [error, setError] = useState(null); // { kind, retry }
   const [summary, setSummary] = useState(null);
 
-  useEffect(() => { setAnswer(readRemembered(slug)); }, [slug]);
+  useEffect(() => {
+    setAnswer(readRemembered(slug));
+    return subscribeAnswer(slug, setAnswer);
+  }, [slug]);
 
   async function loadSummary() {
     try {
@@ -57,6 +76,7 @@ export default function FeedbackWidget({ slug, prompt, showPrompt = true, showSu
       const result = await response.json().catch(() => ({}));
       if (result.ok) {
         setAnswer(value);
+        publishAnswer(slug, value);
         try { window.localStorage.setItem(storageKey(slug), value); } catch { /* private mode */ }
         if (showSummary) loadSummary();
       } else {
@@ -78,6 +98,7 @@ export default function FeedbackWidget({ slug, prompt, showPrompt = true, showSu
       <div className={styles.actions} role="group" aria-labelledby={`fb-${slug}`}>
         {["yes", "no"].map((value) => (
           <button key={value} type="button" className={styles.choice} data-choice={value} aria-pressed={answer === value} disabled={pending !== null} aria-busy={pending === value} onClick={() => send(value)}>
+            <span aria-hidden="true">{value === "yes" ? <ThumbsUp size={16} /> : <ThumbsDown size={16} />}</span>
             {pending === value ? "Sending…" : value === "yes" ? "Yes" : "No"}
           </button>
         ))}
