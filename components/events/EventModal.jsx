@@ -89,6 +89,16 @@ export default function EventModal({ event, now, onClose }) {
           ) : null}
           {prizeText ? <p className={styles.prizes}><small>Prizes</small>{prizeText}</p> : null}
 
+          {event.registrationUrl ? (
+            <a className={styles.registration} href={event.registrationUrl} target="_blank" rel="noopener noreferrer">
+              <span>Register Now</span>
+              <svg className={styles.registrationIcon} viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+              <span className={styles.srOnly}> (opens in a new tab)</span>
+            </a>
+          ) : null}
+
           {cta ? (
             <div className={styles.action}>
               <a className={styles.cta} href={cta.url} target="_blank" rel="noopener noreferrer">

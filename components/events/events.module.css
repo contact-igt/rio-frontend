@@ -61,6 +61,10 @@
 .modal .dates small, .modal .prizes small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 
 .modal .action { flex: none; display: flex; flex-direction: column; gap: 6px; }
+.modal a.registration, .modal a.registration:link, .modal a.registration:visited { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; padding: 11px 18px; border: 1px solid var(--pink-deep); border-radius: 12px; background: #fff; color: var(--pink-deep); font-weight: 800; font-size: 15px; line-height: 1.25; text-align: center; text-decoration: none; transition: background .2s ease, color .2s ease; }
+.modal a.registration:hover, .modal a.registration:active { background: var(--pink-deep); color: #fff; }
+.modal a.registration .registrationIcon { flex: none; display: block; width: 16px; height: 16px; }
+.modal a.registration:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 /* WhatsApp CTA: fixed foreground colours that no global link/button rule can change. */
 .modal a.cta, .modal a.cta:link, .modal a.cta:visited, .modal a.cta:hover, .modal a.cta:active { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; padding: 12px 18px; border-radius: 12px; background: #128C4A; color: #FFFFFF; font-weight: 800; font-size: 15.5px; line-height: 1.25; text-align: center; text-decoration: none; transition: background .2s ease; }
 .modal a.cta:hover { background: #0E7A3F; }
