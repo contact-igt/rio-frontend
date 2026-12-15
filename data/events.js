@@ -36,7 +36,7 @@ export const EVENTS = [
     titleTa: "மங்கையரும் மார்கழியும்",
     subtitle: "Digital Kolam Competition",
     subtitleTa: "டிஜிட்டல் கோலப்போட்டி",
-    description: "Celebrate the beauty of Margazhi through RIO Hospital's Digital Kolam Competition.",
+    description: "Celebrate Margazhi by creating a kolam and sharing it in RIO Hospital's online competition.",
 
     ticker: {
       text: "மங்கையரும் மார்கழியும் – Season 2 | Digital Kolam Competition | 16 December 2026 – 14 January 2027 | Exciting Prizes Await! | View Event Details",
@@ -59,9 +59,9 @@ export const EVENTS = [
     },
 
     prizes: [
-      { rank: "1st Prize", label: "Silk Saree" },
-      { rank: "2nd Prize", label: "Mixer Grinder" },
-      { rank: "3rd Prize", label: "5-litre Cooker" },
+      { rank: "1st Prize", label: "Refrigerator" },
+      { rank: "2nd Prize", label: '32” LED TV' },
+      { rank: "3rd Prize", label: "Silk Saree" },
     ],
 
     branches: ["Madurai", "Dindigul", "Madurai–Palanganatham", "Thanjavur"],
