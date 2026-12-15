@@ -50,8 +50,7 @@ export default function EventModal({ event, now, onClose }) {
   }, [onClose]);
 
   const poster = event.poster;
-  const prizes = (Array.isArray(event.prizes) ? event.prizes : []).map((prize) => prize?.label).filter(Boolean);
-  const prizeText = prizes.length > 1 ? `${prizes.slice(0, -1).join(", ")} and ${prizes[prizes.length - 1]}.` : prizes[0] ? `${prizes[0]}.` : null;
+  const prizes = (Array.isArray(event.prizes) ? event.prizes : []).filter((prize) => prize?.label);
   const label = [phase === "upcoming" ? "Upcoming Event" : "Now Open", event.season].filter(Boolean).join(" · ");
   const compactTitle = event.subtitle || event.shortTitle || event.title;
   const phone = event.whatsapp?.number;
@@ -87,7 +86,17 @@ export default function EventModal({ event, now, onClose }) {
               <p><small>Competition period</small>{dates}</p>
             </div>
           ) : null}
-          {prizeText ? <p className={styles.prizes}><small>Prizes</small>{prizeText}</p> : null}
+          {prizes.length ? (
+            <div className={styles.prizes}>
+              <small>Prizes</small>
+              <ol>{prizes.map((prize, index) => (
+                <li key={`${prize.rank || "prize"}-${index}`}>
+                  {prize.rank ? <strong>{prize.rank}</strong> : null}
+                  <span>{prize.label}</span>
+                </li>
+              ))}</ol>
+            </div>
+          ) : null}
 
           {event.registrationUrl ? (
             <a className={styles.registration} href={event.registrationUrl} target="_blank" rel="noopener noreferrer">

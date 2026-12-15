@@ -1,4 +1,4 @@
-import "./globals.css";
+﻿import "./globals.css";
 import "slick-carousel/slick/slick.css";
 import { SITE_LINKS } from "../data/site";
 import InternalLinkHandler from "../components/shared/InternalLinkHandler";
@@ -11,7 +11,7 @@ import { hasPotentialPromotion } from "../lib/events.mjs";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Rio Children's Hospital — Advanced Women & Child Care in Tamil Nadu",
+  title: "Rio Women's and Children's Hospital | Women & Child Care in Tamil Nadu",
   description:
     "Rio Children's Hospital provides 24/7 paediatric emergency, NICU, PICU, high-risk pregnancy, fetal medicine, maternity and complete women & child healthcare across 4 branches in Tamil Nadu.",
   keywords: [
@@ -25,7 +25,7 @@ export const metadata = {
 
   
   openGraph: {
-    title: "Rio Children's Hospital — Women, Newborns & Children",
+    title: "Rio Women's and Children's Hospital | Women, Newborns & Children",
     description:
       "24/7 emergency, NICU, PICU, maternity and high-risk pregnancy care across 4 branches in Tamil Nadu.",
     type: "website",
