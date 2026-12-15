@@ -43,15 +43,16 @@ export const EVENTS = [
     },
 
     poster: {
-      src: "/events/mangaiyarum-margaliyum-season-2.webp",
-      width: 1600,
-      height: 1600,
+      src: "/assets/Digital%20Kolam_Social%20Media.jpg.jpeg",
+      width: 2500,
+      height: 2500,
       alt: "Mangaiyarum Margaliyum Season 2 – Digital Kolam Competition poster by RIO Hospital, 16 December 2026 to 14 January 2027",
     },
 
     competition: { start: "2026-12-16", end: "2027-01-14" },
 
     whatsapp: { number: "+91 76390 75222", url: "https://wa.me/917639075222" },
+    registrationUrl: "https://event.riochildrenshospital.com/",
     cta: {
       upcoming: { label: "Enquire on WhatsApp" },
       active: { label: "Submit Your Kolam on WhatsApp", labelTa: "உங்கள் கோலத்தை வாட்ஸ்அப்பில் அனுப்புங்கள்" },
