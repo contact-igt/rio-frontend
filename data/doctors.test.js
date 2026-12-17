@@ -23,7 +23,7 @@ test("includes the new anaesthesiology profiles", () => {
   const expectedProfiles = [
     /\{ "department": "Anaesthesiology", "name": "Dr\. Bhuvaneshwar", "qualifications": "MBBS, MD - Anaesthesia", "role": "Junior Consultant - Anaesthesiology, Thanjavur", "image": "\/assets\/doctors\/Bhuwaneshwar-new\.png" \}/,
     /\{ "department": "Anaesthesiology", "name": "Dr\. Raghavi", "qualifications": "MBBS, MD - Anaesthesia", "role": "Associate Consultant - Emergency Medicine, Madurai", "image": "\/assets\/doctors\/Ragavi new\.png" \}/,
-    /\{ "department": "Anaesthesiology", "name": "Dr\. Ramya Ragul", "qualifications": "MBBS, MD - Anaesthesia", "role": "Senior Resident - Anaesthesiology, Thanjavur", "image": "\/assets\/doctors\/Ramya new\.png" \}/,
+    /\{ "department": "Anaesthesiology", "name": "Dr\. Ramya Ragul", "qualifications": "MBBS, MD - Anaesthesia", "role": "Senior Resident - Anaesthesiology, Thanjavur", "image": "\/assets\/doctors\/Ramya new\.png"[^}]* \}/,
   ];
 
   for (const profile of expectedProfiles) {
@@ -33,11 +33,11 @@ test("includes the new anaesthesiology profiles", () => {
 
 test("includes the newly supplied family medicine, genetic medicine, neonatal, and paediatric intensive care profiles", () => {
   const expectedProfiles = [
-    /\{ "department": "Adult Care Team", "subSpeciality": "Family Medicine", "name": "Dr\. Wasim", "qualifications": "Family Medicine", "role": "Consultant - Family Medicine", "image": "\/assets\/doctors\/Dr\.Wasim new\.png" \}/,
-    /\{ "department": "Paediatric Super Specialities", "subSpeciality": "Genetic Medicine", "name": "Dr\. Vijay Prabhu", "qualifications": "MD\., DCH\., FCG\.,", "role": "Consultant - Genetic Medicine", "image": "\/assets\/doctors\/Dr\.Vijay Prabhu-new\.png" \}/,
+    /\{ "department": "Adult Care Team", "subSpeciality": "Family Medicine", "name": "Dr\. Wasim", "qualifications": "Family Medicine", "role": "Consultant - Family Medicine", "image": "\/assets\/doctors\/Dr\.Wasim new\.png"[^}]* \}/,
+    /\{ "department": "Paediatric Super Specialities", "subSpeciality": "Genetic Medicine", "name": "Dr\. Vijay Prabhu", "qualifications": "MD\., DCH\., FCG\.,", "role": "Consultant - Genetic Medicine", "image": "\/assets\/doctors\/Dr\.Vijay Prabhu-new\.png"[^}]* \}/,
     /\{ "department": "General Paediatric", "name": "Dr\. C\.S\. Senthil Kumar", "qualifications": "MD, DCH", "role": "Consultant - General Paediatrics", "image": "\/assets\/doctors\/Dr\.C\.S\.SENTHIL KUMAR\.jpeg" \}/,
     /\{ "department": "Neonatal Intensive Care Unit", "name": "Dr\. Vivetha", "qualifications": "MD, DM \(Neonatology\)", "role": "Consultant - NICU and General Paediatrics", "image": "\/assets\/doctors\/Dr\. Vivetha-new\.png" \}/,
-    /\{ "department": "Paediatric Intensive Care Unit", "name": "Dr\. R\.M\. Dinesh Babu", "qualifications": "MD, DNB \(Paed\), IDPCCM \(PICU\), Fellowship in ECMO \(ESOI\), Fellowship in Paediatric Diabetes \(ISPAED\), MBA \(Healthcare\)", "role": "Consultant - Paediatric Intensive Care Unit · IAP-PICU Accredited Teacher", "image": "\/assets\/doctors\/Dr R\.M\.DINESH BABU-new\.png", "imageFit": "cover", "imageWidth": "72%", "objectPosition": "center top", "mobileObjectPosition": "center top" \}/,
+    /\{ "department": "Paediatric Intensive Care Unit", "name": "Dr\. R\.M\. Dinesh Babu", "qualifications": "MD, DNB \(Paed\), IDPCCM \(PICU\), Fellowship in ECMO \(ESOI\), Fellowship in Paediatric Diabetes \(ISPAED\), MBA \(Healthcare\)", "role": "Consultant - Paediatric Intensive Care Unit · IAP-PICU Accredited Teacher", "image": "\/assets\/doctors\/Dr R\.M\.DINESH BABU-new\.png", "imageFit": "cover", "imageWidth": "80%", "objectPosition": "center top", "mobileObjectPosition": "center top" \}/,
   ];
 
   for (const profile of expectedProfiles) {

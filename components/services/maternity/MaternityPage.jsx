@@ -1,6 +1,7 @@
 "use client";
 
 import SiteFooter from "@/components/shared/SiteFooter";
+import { heroImgProps } from "@/lib/heroImage.mjs";
 import { useEffect, useRef, useState } from "react";
 import NavManagement from "@/components/shared/NavManagement";
 import NavDoctors from "@/components/shared/NavDoctors";
@@ -103,9 +104,10 @@ function Reveal({ children, delay = 0, className = "", as = "div" }) {
   useEffect(() => { const el = ref.current; if (!el) return; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setV(true); io.disconnect(); } }, { threshold: 0.12 }); io.observe(el); return () => io.disconnect(); }, []);
   const T = as; return <T ref={ref} className={`reveal ${v ? "in" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</T>;
 }
-function Img({ src, alt = "", grad = 0, className = "" }) {
+function Img({ src, alt = "", grad = 0, className = "", hero = false }) {
   const [b, setB] = useState(false); const G = ["g0", "g1", "g2"];
-  return <div className={`img-wrap ${G[grad % 3]} ${className}`}>{!b ? <img src={src} alt={alt} loading="lazy" onError={() => setB(true)} /> : <svg viewBox="0 0 24 24" className="fb" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.6 8.7 2 5 5.6 5c2 0 3.5 1.1 4.4 2.6C10.9 6.1 12.4 5 14.4 5 18 5 19.4 8.7 18 11.8 16.5 16.4 12 21 12 21z" /></svg>}</div>;
+  const imgProps = hero ? heroImgProps(src) : { src, loading: "lazy" };
+  return <div className={`img-wrap ${G[grad % 3]} ${className}`}>{!b ? <img {...imgProps} alt={alt} onError={() => setB(true)} /> : <svg viewBox="0 0 24 24" className="fb" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.6 8.7 2 5 5.6 5c2 0 3.5 1.1 4.4 2.6C10.9 6.1 12.4 5 14.4 5 18 5 19.4 8.7 18 11.8 16.5 16.4 12 21 12 21z" /></svg>}</div>;
 }
 function Eyebrow({ children, light = false }) { return <span className={`eyebrow ${light ? "light" : ""}`}><i className="ey-dot" />{children}</span>; }
 function NavTreatments({ active = false }) {
@@ -180,7 +182,7 @@ function MaternityPageContent({ service: s }) {
       <main>
         {/* hero */}
         <section className="shero">
-          <div className="shero-bg"><Img src={IMG.banner} alt={s.eyebrow} grad={0} /></div>
+          <div className="shero-bg"><Img src={IMG.banner} alt={s.eyebrow} grad={0} hero /></div>
           <div className="shero-veil" />
           <div className="shero-in">
             <Reveal>
