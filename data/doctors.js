@@ -8,10 +8,10 @@ export const doctors = [
   { "department": "Neonatal Intensive Care Unit", "name": "Dr. Sakthivel", "qualifications": "MD(Paed)., IAP Fellowship in Neonatology", "role": "Consultant - NICU and General Paediatrics", "image": "/assets/doctors/Sakthivel-new.png" },
   { "department": "Neonatal Intensive Care Unit", "name": "Dr. Shalini Pradeep", "qualifications": "MD., DNB (Paed)., DrNB (Neonatology).,", "role": "Consultant - NICU and General Paediatrics", "image": "/assets/doctors/Dr.Shalini-new.png" },
   { "department": "Neonatal Intensive Care Unit", "name": "Dr. Nivetha", "qualifications": "MD (Paed)., FNNF (Fellowship in Neonatology)", "role": "Consultant - NICU and General Paediatrics", "image": "/assets/doctors/Dr.Nivetha.png", "imageWidth" : "72%" },
-  { "department": "Neonatal Intensive Care Unit", "name": "Dr. Abirami", "qualifications": "MBBS", "role": "Consultant - NICU and General Paediatrics", "image": "/assets/doctors/Dr.Abirami-new.png", "imageFit": "cover", "imageWidth": "72%", "objectPosition": "center top", "mobileObjectPosition": "center top" },
+  { "department": "Neonatal Intensive Care Unit", "name": "Dr. Abirami", "qualifications": "MBBS., MD (Paed)., CF - NNF., MRCPCH(UK)", "role": "Consultant - NICU and General Paediatrics", "image": "/assets/doctors/Dr.Abirami-new.png", "imageFit": "cover", "imageWidth": "72%", "objectPosition": "center top", "mobileObjectPosition": "center top" },
   { "department": "Neonatal Intensive Care Unit", "name": "Dr. Anitha", "qualifications": "MBBS", "role": "Consultant - NICU and General Paediatrics", "image": "/assets/doctors/Dr. Anitha-new.png" },
   { "department": "Neonatal Intensive Care Unit", "name": "Dr. Vivetha", "qualifications": "MD, DM (Neonatology)", "role": "Consultant - NICU and General Paediatrics", "image": "/assets/doctors/Dr. Vivetha-new.png" },
-  { "department": "Neonatal Intensive Care Unit", "name": "Dr. Rajparath", "qualifications": "MD (Paed)., IAP Fellowship in Neonatology.,", "role": "Consultant - NICU and General Paediatrics", "image": "https://www.riochildrenshospital.com/images/doctors/rajparath.webp" },
+  { "department": "Neonatal Intensive Care Unit", "name": "Dr. Rajparath", "qualifications": "MD (Paed)., IAP Fellowship in Neonatology.,", "role": "Consultant - NICU and General Paediatrics", "image": "/assets/doctors/Dr. Rajparath.jpg", "objectPosition": "center top", "mobileObjectPosition": "center top" },
 
   { "department": "Paediatric Intensive Care Unit", "name": "Dr. R.M. Dinesh Babu", "qualifications": "MD, DNB (Paed), IDPCCM (PICU), Fellowship in ECMO (ESOI), Fellowship in Paediatric Diabetes (ISPAED), MBA (Healthcare)", "role": "Consultant - Paediatric Intensive Care Unit · IAP-PICU Accredited Teacher", "image": "/assets/doctors/Dr R.M.DINESH BABU-new.png", "imageFit": "cover", "imageWidth": "80%", "objectPosition": "center top", "mobileObjectPosition": "center top" },
   { "department": "Paediatric Intensive Care Unit", "name": "Dr. Hariharan", "qualifications": "MD (Paed)., IFPCCM", "role": "Consultant - Paediatric Intensive Care Unit", "image": "/assets/doctors/Hari HAran.png" },
@@ -33,11 +33,8 @@ export const doctors = [
   { "department": "General Paediatric", "name": "Dr. Suresh Kumar", "qualifications": "MBBS, MD Paediatrics", "role": "Senior Resident - Paediatrics, Madurai", "image": "/assets/doctors/Suresh Kumar.jpeg" },
   { "department": "General Paediatric", "name": "Dr. Kalaiarasi", "qualifications": "MD (Paed).,", "role": "Consultant - General Paediatrics", "image": "/assets/doctors/Dr. Kalaiarasi.png" },
   { "department": "General Paediatric", "name": "Dr. Saranraj", "qualifications": "DCH.,", "role": "Consultant - General Paediatrics", "image": "/assets/doctors/Dr. Saranraj.png",  "imageWidth" : "88%" },
-  { "department": "General Paediatric", "name": "Dr. Lavanya", "qualifications": "MBBS", "role": "Consultant - General Paediatrics", "image": "" },
   // { "department": "General Paediatric", "name": "Dr. Chezhiyan", "qualifications": "MBBS", "role": "Consultant - General Paediatrics", "image": "/assets/doctors/Dr.Chezhiyan-new.png" },
   { "department": "General Paediatric", "name": "Dr. Aruna", "qualifications": "MBBS", "role": "Consultant - General Paediatrics", "image": "" },
-  { "department": "General Paediatric", "name": "Dr. Keethana", "qualifications": "MBBS", "role": "Consultant - General Paediatrics", "image": "" },
-  { "department": "General Paediatric", "name": "Dr. Ponmani", "qualifications": "MD.,", "role": "Consultant - General Paediatrics", "image": "/assets/doctors/ponmani.jpeg", "imageFit": "cover", "objectPosition": "center 20%", "mobileObjectPosition": "center 20%" },
   { "department": "General Paediatric", "name": "Dr. Ranjeeth", "qualifications": "MD (Paed).,", "role": "Consultant - General Paediatrics", "image": "/assets/doctors/Dr.Ranjith-new.png" },
   { "department": "General Paediatric", "name": "Dr. Jean", "qualifications": "MD., DNB (Paed)., FIPN (Medvarsity)", "role": "Consultant - General Paediatrics", "image": "/assets/doctors/Dr.Jean Pradhish-new.png", "objectPosition": "center 20%", "mobileObjectPosition": "center 20%" },
   { "department": "General Paediatric", "name": "Dr. Siva", "qualifications": "MD (Paed)", "role": "Consultant - General Paediatrics", "image": "/assets/doctors/Dr.Siva-new.png" },
@@ -47,7 +44,7 @@ export const doctors = [
 
   // --- Neonatal and Paediatric Surgery / Paediatric Urology ---
   { "department": "Neonatal and Paediatric Surgery / Paediatric Urology", "name": "Dr. C. Vijay Anand", "qualifications": "M.B.,B.S., D.N.B., M.Ch., FIAPS", "role": "Consultant - Neonatal and Paediatric Surgery", "image": "/assets/doctors/04 Vijay Anand.png" },
-  { "department": "Neonatal and Paediatric Surgery / Paediatric Urology", "name": "Dr. K. Ravi", "qualifications": "MS., MCh., FRCS Glas., FRCS Edin., FRCS Paed.", "role": "Consultant - Paediatric Surgery", "image": "/assets/doctors/Dr. Ravi-new.png" },
+  { "department": "Neonatal and Paediatric Surgery / Paediatric Urology", "name": "Dr. K. Ravi", "qualifications": "MS., M.Ch.,", "role": "Consultant - Paediatric Surgery", "image": "/assets/doctors/Dr. Ravi-new.png" },
 
   // --- Paediatric Super Specialities ---
 
@@ -61,6 +58,7 @@ export const doctors = [
   { "department": "Paediatric Super Specialities", "subSpeciality": "Paediatric Radiology", "name": "Dr. Supraja Laguduva Mohan", "qualifications": "MBBS., MD., DNB (Radiodiagnosis)., MICR., EDiR., FRCR., Fellowship in SPIN., Fellowship in Diagnostic and Interventional Pediatric Radiology at AIIMS, New Delhi", "role": "Consultant - Paediatric Radiology", "image": "/assets/doctors/Dr. Supraja Laguduva Mohan.png" },
 
   { "department": "Paediatric Super Specialities", "subSpeciality": "Paediatric Cardiology", "name": "Dr. L.K. Senthilkumar", "qualifications": "MD(Paed)., FNB(Paed Cardiology).,", "role": "Consultant - Paediatric Cardiology", "image": "/assets/doctors/Dr.L.K.Senthil Kumar.png", "objectPosition": "center 30%", "mobileObjectPosition": "center 30%", "imageScale": 1.25, "imageTransformOrigin": "center top" },
+  { "department": "Paediatric Super Specialities", "subSpeciality": "Paediatric Cardiology", "name": "Dr. Rajaguru Ganesan", "qualifications": "M.D (Pediatrics), DrNB (Pediatric Cardiology)", "role": "Consultant - Paediatric Cardiology", "image": "/assets/doctors/Dr. Rajaguru Ganesan.jpg" },
 
   { "department": "Paediatric Super Specialities", "subSpeciality": "Paediatric Orthopedic", "name": "Dr. R. Ashok Kumar", "qualifications": "MS(Ortho)., FIPO(Seoul)., International Fellowship in Paed Orthopaedics & Deformity Correction", "role": "Consultant - Paediatric Orthopedic", "image": "/assets/doctors/Dr.R.Ashok Kumar.png" },
 
@@ -80,7 +78,7 @@ export const doctors = [
 
   { "department": "Paediatric Super Specialities", "subSpeciality": "Genetic Medicine", "name": "Dr. M. Pradeep Kumar", "qualifications": "MBBS., MD., DCH., FCG", "role": "Consultant - Genetic Medicine", "image": "/assets/doctors/Dr.M. Pradeep Kumar.png" },
   { "department": "Paediatric Super Specialities", "subSpeciality": "Genetic Medicine", "name": "Dr. Vijay Prabhu", "qualifications": "MD., DCH., FCG.,", "role": "Consultant - Genetic Medicine", "image": "/assets/doctors/Dr.Vijay Prabhu-new.png", "imageWidth": "85%" },
-  { "department": "Paediatric Super Specialities", "subSpeciality": "Genetic Medicine", "name": "Dr. Janani Dakshina Moorthy", "qualifications": "", "role": "Consultant - Senior Genetic Counsellor", "image": "/assets/doctors/Janani Dakshina moorthy.png" },
+  { "department": "Paediatric Super Specialities", "subSpeciality": "Genetic Medicine", "name": "Dr. Janani Dakshina Moorthy", "qualifications": "", "role": "Senior Genetic Counsellor", "image": "/assets/doctors/Janani Dakshina moorthy.png" },
 
   { "department": "Paediatric Super Specialities", "subSpeciality": "Paediatric Rheumatology & Clinical Immunology", "name": "Dr. Gayathri", "qualifications": "", "role": "Consultant - Paediatric Rheumatology & Clinical Immunology", "image": "/assets/doctors/Gayathri.jpeg", "imageScale": 0.85, "objectPosition": "center 13%", "imageTransformOrigin": "center bottom" },
 
@@ -90,7 +88,7 @@ export const doctors = [
 
   // --- Multidisciplinary Team of Neuro Developmental Experts ---
   { "department": "Multidisciplinary Team of Neuro Developmental Experts", "subSpeciality": "Developmental Paediatrics", "name": "Dr. Santhosh Rajagopal", "qualifications": "MBBS., DCH., PGDDN (Developmental Paediatrician)", "role": "Consultant - Developmental Paediatrics", "image": "/assets/doctors/Dr.Santhosh R Gopal.png" },
-  { "department": "Multidisciplinary Team of Neuro Developmental Experts", "subSpeciality": "Developmental Paediatrics", "name": "Dr. Janani SM", "qualifications": "", "role": "Consultant - Developmental Paediatrics", "image": "/assets/doctors/Dr. Janani.jpg" },
+  { "department": "Multidisciplinary Team of Neuro Developmental Experts", "subSpeciality": "Developmental Paediatrics", "name": "Dr. Janani SM", "qualifications": "MD., DNB (Paed)., PGDDN.,", "role": "Consultant - Developmental Paediatrics", "image": "/assets/doctors/Dr. Janani.jpg" },
 
   { "department": "Multidisciplinary Team of Neuro Developmental Experts", "subSpeciality": "Paediatric Neurology", "name": "Dr. S. M. Mohana Sundaram", "qualifications": "MBBS., MD (Paed)., DM (Paediatric Neurology)", "role": "Consultant - Paediatric Neurology", "image": "/assets/doctors/Dr. S. M. Mohana Sundaram.png" },
 
@@ -100,23 +98,19 @@ export const doctors = [
 
   { "department": "Multidisciplinary Team of Neuro Developmental Experts", "subSpeciality": "Psychology", "name": "Natasha Ann Mary Mathew", "qualifications": "MPhil Rehabilitation Psychology, MSc Clinical Psychology", "role": "RCI Licensed Psychologist", "image": "/assets/doctors/Natasha 02 new.png" },
 
-  { "department": "Multidisciplinary Team of Neuro Developmental Experts", "subSpeciality": "Occupational Therapy", "name": "Dr. A. Rebecca", "qualifications": "B.O.T", "role": "Consultant - Occupational Therapy", "image": "/assets/doctors/Dr.A.Rebecca.png" },
   { "department": "Multidisciplinary Team of Neuro Developmental Experts", "subSpeciality": "Occupational Therapy", "name": "Mariya Pushpam G", "qualifications": "B.O.T", "role": "Occupational Therapist", "image": "/assets/doctors/maria_pushpam-new.png", "imageScale": 0.9, "imageTransformOrigin": "center bottom" },
   { "department": "Multidisciplinary Team of Neuro Developmental Experts", "subSpeciality": "Occupational Therapy", "name": "Sweet Blessy V", "qualifications": "B.O.T", "role": "Occupational Therapist", "image": "/assets/doctors/sweet_blessy.png" },
 
-  { "department": "Multidisciplinary Team of Neuro Developmental Experts", "subSpeciality": "Child Developmental Therapy", "name": "Dr. Sreelekha Murugan", "qualifications": "B.Sc., M.Sc.", "role": "Consultant - Child Development Therapist", "image": "/assets/doctors/Ms. Sreelekha Murugan.png" },
-
-  { "department": "Multidisciplinary Team of Neuro Developmental Experts", "subSpeciality": "Paediatric Psychiatrist", "name": "Dr. Vidhya", "qualifications": "MD., DNB (Psychiatry).,", "role": "Consultant - Paediatric Psychiatrist", "image": "" },
   { "department": "Multidisciplinary Team of Neuro Developmental Experts", "subSpeciality": "Paediatric Psychiatrist", "name": "Dr. Dhamodhara Pandian S.M.", "qualifications": "MBBS, MD Psychiatry, PDCC Child & Adolescent Psychiatry (JIPMER), DM Child & Adolescent Psychiatry (NIMHANS)", "role": "Consultant - Paediatric Psychiatrist", "image": "/assets/doctors/Dhamodhara_pandian.png" },
 
   { "department": "Anaesthesiology", "name": "Dr. Bhuvaneshwar", "qualifications": "MBBS, MD - Anaesthesia", "role": "Junior Consultant - Anaesthesiology, Thanjavur", "image": "/assets/doctors/Bhuwaneshwar-new.png" },
   { "department": "Anaesthesiology", "name": "Dr. Raghavi", "qualifications": "MBBS, MD - Anaesthesia", "role": "Associate Consultant - Emergency Medicine, Madurai", "image": "/assets/doctors/Ragavi new.png" },
   { "department": "Anaesthesiology", "name": "Dr. Ramya Ragul", "qualifications": "MBBS, MD - Anaesthesia", "role": "Senior Resident - Anaesthesiology, Thanjavur", "image": "/assets/doctors/Ramya new.png", "objectPosition": "center 20%", "mobileObjectPosition": "center 20%", "imageScale": 1.15, "imageTransformOrigin": "center top" },
-
-  { "department": "Hospital Administration", "name": "Sudhakar Kanmani", "qualifications": "B.Sc (UK), MBBS, MBA (UK)", "role": "Head - Operations, Thanjavur", "image": "/assets/doctors/Sudhakar.png" },
+  { "department": "Anaesthesiology", "name": "Dr. K. Suka Shree", "qualifications": "M.B.B.S., D.A (NBEMS).,", "role": "Consultant - Anaesthesiology", "image": "/assets/doctors/Dr. K. Suka Shree.jpg", "imageFit": "cover", "imageWidth": "72%", "objectPosition": "center 22%", "mobileObjectPosition": "center 22%" },
 
   // --- Adult Care Team ---
   { "department": "Adult Care Team", "subSpeciality": "General Medicine & Intensive Care Unit", "name": "Dr. M.S. Manoj", "qualifications": "MBBS., MD(Gen Med)., DrNB (Critical Care)", "role": "Consultant - General Medicine & Intensive Care Unit", "image": "/assets/doctors/Dr.M.S. Manoj.png" },
+  { "department": "Adult Care Team", "subSpeciality": "General Medicine & Intensive Care Unit", "name": "Dr. Ponmani", "qualifications": "MBBS", "role": "General Physician", "image": "/assets/doctors/ponmani.jpeg", "imageFit": "cover", "objectPosition": "center 20%", "mobileObjectPosition": "center 20%" },
 
   { "department": "Adult Care Team", "subSpeciality": "Emergency Medicine & Critical Care Unit", "name": "Dr. Jamal Mohd Shaji", "qualifications": "MBBS., MEM(GWU-USA)", "role": "Consultant - Emergency Medicine & Critical Care Unit", "image": "/assets/doctors/Dr.Jamal Mohd Shaji.png" },
 

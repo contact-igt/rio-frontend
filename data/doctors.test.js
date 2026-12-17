@@ -19,12 +19,11 @@ test("includes Natasha Ann Mary Mathew in the multidisciplinary team directory",
   );
 });
 
-test("includes the new anaesthesiology and hospital administration profiles", () => {
+test("includes the new anaesthesiology profiles", () => {
   const expectedProfiles = [
     /\{ "department": "Anaesthesiology", "name": "Dr\. Bhuvaneshwar", "qualifications": "MBBS, MD - Anaesthesia", "role": "Junior Consultant - Anaesthesiology, Thanjavur", "image": "\/assets\/doctors\/Bhuwaneshwar-new\.png" \}/,
     /\{ "department": "Anaesthesiology", "name": "Dr\. Raghavi", "qualifications": "MBBS, MD - Anaesthesia", "role": "Associate Consultant - Emergency Medicine, Madurai", "image": "\/assets\/doctors\/Ragavi new\.png" \}/,
     /\{ "department": "Anaesthesiology", "name": "Dr\. Ramya Ragul", "qualifications": "MBBS, MD - Anaesthesia", "role": "Senior Resident - Anaesthesiology, Thanjavur", "image": "\/assets\/doctors\/Ramya new\.png" \}/,
-    /\{ "department": "Hospital Administration", "name": "Sudhakar Kanmani", "qualifications": "B\.Sc \(UK\), MBBS, MBA \(UK\)", "role": "Head - Operations, Thanjavur", "image": "\/assets\/doctors\/Sudhakar\.png" \}/,
   ];
 
   for (const profile of expectedProfiles) {
