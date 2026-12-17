@@ -9,6 +9,7 @@ import NavDoctors from "@/components/shared/NavDoctors";
 import NavTreatments from "@/components/shared/NavTreatments";
 import TopStrip from "@/components/shared/TopStrip";
 import { doctors } from "@/data/doctors";
+import { heroImgProps } from "@/lib/heroImage.mjs";
 import { SITE_LINKS } from "@/data/site";
 import { MADURAI_BRANCHES } from "@/data/maduraiHubs";
 import { SITE_URL } from "@/lib/siteUrl";
@@ -77,7 +78,7 @@ export default function MaduraiHubPage({ hub }) {
 
       <main>
         <section className="shero">
-          <div className="shero-bg"><div className="img-wrap"><img src={hub.banner} alt="" /></div></div>
+          <div className="shero-bg"><div className="img-wrap"><img {...heroImgProps(hub.banner)} alt="" /></div></div>
           <div className="shero-veil" />
           <div className="shero-in">
             <span className="eyebrow light"><i className="ey-dot" />{hub.eyebrow}</span>

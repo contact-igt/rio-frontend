@@ -1,6 +1,7 @@
 "use client";
 
 import SiteFooter from "@/components/shared/SiteFooter";
+import { heroImgProps } from "@/lib/heroImage.mjs";
 import { Stethoscope, ArrowRight, Award, HeartPulse, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/shared/SiteLogo";
@@ -355,15 +356,15 @@ function Reveal({ children, delay = 0, className = "", as = "div" }) {
   );
 }
 
-function Img({ src, alt = "", grad = 0, className = "", par }) {
+function Img({ src, alt = "", grad = 0, className = "", par, hero = false }) {
   const [broken, setBroken] = useState(false);
+  const imgProps = hero ? heroImgProps(src) : { src, loading: "lazy" };
   return (
     <div className={`img-wrap ${GRAD[grad % GRAD.length]} ${className}`}>
       {!broken && (
         <img
-          src={src}
+          {...imgProps}
           alt={alt}
-          loading="lazy"
           data-par={par}
           onError={() => setBroken(true)}
         />
@@ -670,6 +671,7 @@ export default function HomePage() {
               alt="Mother holding her newborn at Rio Children's Hospital"
               grad={0}
               par="0.18"
+              hero
             />
           </div>
           <div className="hero-veil" />
