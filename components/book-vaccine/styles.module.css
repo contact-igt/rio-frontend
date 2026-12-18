@@ -31,8 +31,10 @@
 .page :global(.date-picker-value) { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 .page :global(.date-picker-trigger svg) { width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: var(--pink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
 .page :global(.date-picker-popover) { position: absolute; z-index: 12; top: calc(100% + 8px); left: 0; width: min(318px, calc(100vw - 48px)); max-width: 100%; padding: 14px; border: 1px solid #f0dce5; border-radius: 18px; background: #fff; box-shadow: 0 20px 45px rgba(48, 53, 115, .18); }
-.page :global(.date-picker-head) { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; margin-bottom: 12px; }
-.page :global(.date-picker-head strong) { color: var(--blue); font-size: 14px; text-align: center; }
+.page :global(.date-picker-head) { display: grid; grid-template-columns: 36px 1fr 36px; gap: 6px; align-items: center; margin-bottom: 12px; }
+.page :global(.date-picker-selects) { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; }
+.page :global(.date-picker-selects select) { height: 34px; padding: 0 8px; border: 1px solid #f0dce5; border-radius: 10px; background: #fff9fb; color: var(--blue); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
+.page :global(.date-picker-selects select:focus-visible) { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(253, 112, 161, .18); }
 .page :global(.date-picker-head button) { width: 34px; height: 34px; border: 0; border-radius: 10px; background: #fff1f6; color: var(--pink); font-size: 25px; line-height: 1; cursor: pointer; transition: background .2s ease, transform .2s ease; }
 .page :global(.date-picker-head button:hover:not(:disabled)) { background: #ffdce9; transform: translateY(-1px); }
 .page :global(.date-picker-head button:disabled) { color: #c5c7d2; cursor: not-allowed; }

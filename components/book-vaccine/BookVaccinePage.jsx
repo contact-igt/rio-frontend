@@ -370,11 +370,56 @@ export default function BookVaccinePage() {
                     <span className={form.dob ? "date-picker-value" : "date-picker-placeholder"}>{form.dob ? formatDate(parseLocalDate(form.dob)) : "Select date of birth"}</span>
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4.5 9h15M5.5 5.5h13a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z" /><path d="M8 13h.01M12 13h.01M16 13h.01M8 16h.01M12 16h.01" /></svg>
                   </button>
-                  {calendarOpen && <div className="date-picker-popover" role="dialog" aria-label="Choose date of birth">
-                    <div className="date-picker-head"><button type="button" onClick={() => setCalendarView((current) => new Date(current.getFullYear(), current.getMonth() - 1, 1))} aria-label="Previous month">‹</button><strong>{MONTH_NAMES[calendarView.getMonth()]} {calendarView.getFullYear()}</strong><button type="button" disabled={calendarView.getFullYear() === new Date().getFullYear() && calendarView.getMonth() === new Date().getMonth()} onClick={() => setCalendarView((current) => new Date(current.getFullYear(), current.getMonth() + 1, 1))} aria-label="Next month">›</button></div>
-                    <div className="date-picker-weekdays">{["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => <span key={day}>{day}</span>)}</div>
-                    <div className="date-picker-days">{getCalendarDays(calendarView).map((date, index) => date ? <button type="button" key={toDateInputValue(date)} disabled={date > new Date()} className={form.dob === toDateInputValue(date) ? "selected" : ""} onClick={() => selectDate(date)}>{date.getDate()}</button> : <span key={"empty-" + index} />)}</div>
-                  </div>}
+                  {calendarOpen && (() => {
+                    const today = new Date();
+                    const currentYear = today.getFullYear();
+                    const currentMonth = today.getMonth();
+                    const viewYear = calendarView.getFullYear();
+                    const viewMonth = calendarView.getMonth();
+                    const yearOptions = Array.from({ length: 26 }, (_, index) => currentYear - index);
+
+                    return (
+                      <div className="date-picker-popover" role="dialog" aria-label="Choose date of birth">
+                        <div className="date-picker-head">
+                          <button type="button" onClick={() => setCalendarView((current) => new Date(current.getFullYear(), current.getMonth() - 1, 1))} aria-label="Previous month">‹</button>
+                          <div className="date-picker-selects">
+                            <select
+                              aria-label="Select month"
+                              value={viewMonth}
+                              onChange={(event) => {
+                                const nextMonth = Number(event.target.value);
+                                setCalendarView(new Date(viewYear, nextMonth, 1));
+                              }}
+                            >
+                              {MONTH_NAMES.map((name, monthIndex) => (
+                                <option key={name} value={monthIndex} disabled={viewYear === currentYear && monthIndex > currentMonth}>
+                                  {name}
+                                </option>
+                              ))}
+                            </select>
+                            <select
+                              aria-label="Select year"
+                              value={viewYear}
+                              onChange={(event) => {
+                                const nextYear = Number(event.target.value);
+                                const nextMonth = nextYear === currentYear && viewMonth > currentMonth ? currentMonth : viewMonth;
+                                setCalendarView(new Date(nextYear, nextMonth, 1));
+                              }}
+                            >
+                              {yearOptions.map((year) => (
+                                <option key={year} value={year}>
+                                  {year}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                          <button type="button" disabled={viewYear === currentYear && viewMonth === currentMonth} onClick={() => setCalendarView((current) => new Date(current.getFullYear(), current.getMonth() + 1, 1))} aria-label="Next month">›</button>
+                        </div>
+                        <div className="date-picker-weekdays">{["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => <span key={day}>{day}</span>)}</div>
+                        <div className="date-picker-days">{getCalendarDays(calendarView).map((date, index) => date ? <button type="button" key={toDateInputValue(date)} disabled={date > today} className={form.dob === toDateInputValue(date) ? "selected" : ""} onClick={() => selectDate(date)}>{date.getDate()}</button> : <span key={"empty-" + index} />)}</div>
+                      </div>
+                    );
+                  })()}
                   {touched.dob && errors.dob && <em>{errors.dob}</em>}
                 </div>
                 <fieldset className="vaccine-field vaccine-gender-field">
