@@ -1815,17 +1815,19 @@ body {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: clamp(20px, 2vw, 36px);
-    padding-left: clamp(28px, 4vw, 76px);
-    padding-right: clamp(28px, 4vw, 76px);
-    padding-top: 20px;
-    padding-bottom: 20px;
+    gap: clamp(14px, 1.6vw, 32px);
+    padding-left: clamp(20px, 3vw, 64px);
+    padding-right: clamp(20px, 3vw, 64px);
+    padding-top: 18px;
+    padding-bottom: 18px;
   }
 
   .rio .nav,
   .rio .nav-links {
     justify-self: center;
     justify-content: center;
+    gap: clamp(10px, 1.15vw, 22px);
+    font-size: clamp(12.5px, 0.95vw, 14.5px);
   }
 
   .rio .nav-cta {
@@ -1833,15 +1835,23 @@ body {
   }
 }
 
-@media (min-width: 1181px) and (max-width: 1360px) {
+@media (min-width: 1181px) and (max-width: 1460px) {
   .rio .header {
     gap: 12px;
-    padding-inline: 24px;
+    padding-inline: 20px;
+  }
+
+  .rio .logo {
+    margin-left: 0;
+  }
+
+  .rio .logo-img {
+    height: 48px;
   }
 
   .rio .nav,
   .rio .nav-links {
-    gap: 12px;
+    gap: 10px;
     font-size: 12.5px;
   }
 
