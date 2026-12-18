@@ -192,7 +192,7 @@ export default function BookVaccinePage() {
     try {
       const [{ jsPDF }, autoTableModule] = await Promise.all([import("jspdf"), import("jspdf-autotable")]);
       const autoTable = autoTableModule.default;
-      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
       const pageWidth = doc.internal.pageSize.getWidth();
       const pageHeight = doc.internal.pageSize.getHeight();
       const generatedDate = formatDate(new Date());
@@ -208,91 +208,89 @@ export default function BookVaccinePage() {
 
       const drawHeader = () => {
         doc.setFillColor(48, 53, 115);
-        doc.rect(0, 0, pageWidth, 28, "F");
-        if (logo) doc.addImage(logo, "PNG", 15, 5, 25, 18);
+        doc.rect(0, 0, pageWidth, 22, "F");
+        if (logo) doc.addImage(logo, "PNG", 12, 3.5, 20, 14.5);
         doc.setTextColor(255, 255, 255);
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(15);
-        doc.text("Rio Children's Hospital", logo ? 44 : 15, 12);
+        doc.setFontSize(13.5);
+        doc.text("Rio Children's Hospital", logo ? 36 : 12, 10);
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(10);
-        doc.text("Child Vaccination Schedule", logo ? 44 : 15, 19);
-        doc.setFontSize(8);
-        doc.text(`Generated: ${generatedDate}`, pageWidth - 15, 12, { align: "right" });
-        doc.text(`${hospitalPhone}  |  ${hospitalEmail}`, pageWidth - 15, 19, { align: "right" });
+        doc.setFontSize(9);
+        doc.text("Child Vaccination Schedule", logo ? 36 : 12, 16);
+        doc.setFontSize(7.5);
+        doc.text(`Generated: ${generatedDate}`, pageWidth - 12, 10, { align: "right" });
+        doc.text(`${hospitalPhone}  |  ${hospitalEmail}`, pageWidth - 12, 16, { align: "right" });
       };
 
-      const drawFooter = (pageNumber) => {
+      const drawFooter = (pageNumber, totalPages) => {
         doc.setDrawColor(220, 222, 237);
-        doc.line(15, pageHeight - 18, pageWidth - 15, pageHeight - 18);
+        doc.line(12, pageHeight - 15, pageWidth - 12, pageHeight - 15);
         doc.setTextColor(82, 88, 113);
-        doc.setFontSize(7);
+        doc.setFontSize(6.5);
         const note = "This schedule is generated for reference based on the child's date of birth. Vaccination timing may vary based on the child's health and the doctor's advice. Please consult your pediatrician before vaccination.";
-        doc.text(doc.splitTextToSize(note, pageWidth - 48), 15, pageHeight - 13);
-        doc.text(`Rio Children's Hospital  |  Page ${pageNumber}`, pageWidth - 15, pageHeight - 8, { align: "right" });
+        doc.text(doc.splitTextToSize(note, pageWidth - 48), 12, pageHeight - 10.5);
+        doc.text(`Rio Children's Hospital  |  Page ${pageNumber} of ${totalPages}`, pageWidth - 12, pageHeight - 7, { align: "right" });
       };
 
-      drawHeader();
       doc.setTextColor(26, 26, 34);
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(10);
-      doc.text("Patient information", 15, 37);
+      doc.setFontSize(9.5);
+      doc.text("Patient information", 12, 28);
 
       autoTable(doc, {
-        startY: 40,
+        startY: 30.5,
         body: [
           ["Registration Number", generatedPatient.registrationNumber, "Parent Name", generatedPatient.parentName],
           ["Child Name", generatedPatient.childName, "Phone Number", generatedPatient.phone],
           ["Child Date of Birth", formatDate(parseLocalDate(generatedPatient.dob)), "Gender", generatedPatient.gender],
         ],
         theme: "grid",
-        margin: { left: 15, right: 15 },
-        styles: { font: "helvetica", fontSize: 8.5, cellPadding: 2.6, valign: "middle", overflow: "linebreak", lineColor: [225, 227, 238] },
+        margin: { left: 12, right: 12 },
+        styles: { font: "helvetica", fontSize: 7.5, cellPadding: 1.6, valign: "middle", overflow: "linebreak", lineColor: [225, 227, 238] },
         columnStyles: {
-          0: { cellWidth: 31, fontStyle: "bold", textColor: [48, 53, 115], fillColor: [247, 248, 255] },
-          1: { cellWidth: 83 },
-          2: { cellWidth: 37, fontStyle: "bold", textColor: [48, 53, 115], fillColor: [247, 248, 255] },
-          3: { cellWidth: 100 },
+          0: { cellWidth: 34, fontStyle: "bold", textColor: [48, 53, 115], fillColor: [247, 248, 255] },
+          1: { cellWidth: 59 },
+          2: { cellWidth: 34, fontStyle: "bold", textColor: [48, 53, 115], fillColor: [247, 248, 255] },
+          3: { cellWidth: 59 },
         },
       });
 
-      const scheduleStartY = doc.lastAutoTable.finalY + 8;
+      const scheduleStartY = doc.lastAutoTable.finalY + 4;
 
       autoTable(doc, {
         startY: scheduleStartY,
         head: [["S.No", "Age / Period", "Vaccine", "Recommended Date"]],
         body: schedule.map((row) => [row.serial, row.displayAge, row.vaccine, row.recommendedDate]),
         theme: "grid",
-        margin: { top: 34, right: 15, bottom: 24, left: 15 },
-        styles: { font: "helvetica", fontSize: 8, cellPadding: 2.2, valign: "middle", overflow: "linebreak", lineColor: [225, 227, 238] },
-        headStyles: { fillColor: [48, 53, 115], textColor: 255, fontStyle: "bold" },
+        margin: { top: 26, right: 12, bottom: 18, left: 12 },
+        styles: { font: "helvetica", fontSize: 7.2, cellPadding: 1.25, valign: "middle", overflow: "linebreak", lineColor: [225, 227, 238] },
+        headStyles: { fillColor: [48, 53, 115], textColor: 255, fontStyle: "bold", cellPadding: 1.6 },
         alternateRowStyles: { fillColor: [249, 249, 253] },
-        columnStyles: { 0: { cellWidth: 14, halign: "center" }, 1: { cellWidth: 43 }, 2: { cellWidth: 143 }, 3: { cellWidth: 45 } },
+        columnStyles: { 0: { cellWidth: 12, halign: "center" }, 1: { cellWidth: 38 }, 2: { cellWidth: 104 }, 3: { cellWidth: 32 } },
         rowPageBreak: "avoid",
-        didDrawPage: ({ pageNumber }) => {
-          if (pageNumber > 1) drawHeader();
-          drawFooter(pageNumber);
-        },
       });
 
-      doc.addPage();
+      const notesStartY = doc.lastAutoTable.finalY + 5;
       autoTable(doc, {
-        startY: 34,
+        startY: notesStartY,
         head: [[{ content: "Vaccination notes", colSpan: 2 }]],
         body: [...VACCINATION_NOTES.map((note, index) => [`${index + 1}.`, note]), ["*", INFLUENZA_NOTE]],
         theme: "grid",
-        margin: { top: 34, right: 15, bottom: 24, left: 15 },
-        styles: { font: "helvetica", fontSize: 8, cellPadding: 2.2, valign: "top", overflow: "linebreak", lineColor: [225, 227, 238], textColor: [82, 88, 113] },
-        headStyles: { fillColor: [48, 53, 115], textColor: 255, fontStyle: "bold" },
+        margin: { top: 26, right: 12, bottom: 18, left: 12 },
+        styles: { font: "helvetica", fontSize: 6.8, cellPadding: 1.2, valign: "top", overflow: "linebreak", lineColor: [225, 227, 238], textColor: [82, 88, 113] },
+        headStyles: { fillColor: [48, 53, 115], textColor: 255, fontStyle: "bold", cellPadding: 1.5 },
         alternateRowStyles: { fillColor: [249, 249, 253] },
-        columnStyles: { 0: { cellWidth: 10, halign: "center", fontStyle: "bold", textColor: [48, 53, 115] } },
+        columnStyles: { 0: { cellWidth: 9, halign: "center", fontStyle: "bold", textColor: [48, 53, 115] }, 1: { cellWidth: 177 } },
         pageBreak: "avoid",
         rowPageBreak: "avoid",
-        didDrawPage: () => {
-          drawHeader();
-          drawFooter(doc.internal.getCurrentPageInfo().pageNumber);
-        },
       });
+
+      const totalPages = doc.internal.getNumberOfPages();
+      for (let pageNumber = 1; pageNumber <= totalPages; pageNumber += 1) {
+        doc.setPage(pageNumber);
+        drawHeader();
+        drawFooter(pageNumber, totalPages);
+      }
 
       doc.save(safeFilename(generatedPatient.childName));
       setPdfState({ loading: false, error: "" });
