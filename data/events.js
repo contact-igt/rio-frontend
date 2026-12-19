@@ -12,8 +12,6 @@
  *   ticker.text            – the scrolling announcement (optional `url` is used only when the event has no pop-up)
  *   poster                 – { src, width, height, alt }  (shown uncropped, object-fit: contain)
  *   competition            – { start, end }  drives the "Upcoming" → "Active" wording
- *   whatsapp               – { number, url }
- *   cta.upcoming / cta.active – { label, labelTa? } ; the CTA is hidden if the url or label is missing
  *   prizes                 – [{ rank, label }]
  *   popup                  – { delayMs }  (opens automatically on every homepage visit after the delay; closing it keeps it closed
  *                            for that visit. Visitors can always reopen it from the ticker.)
@@ -51,12 +49,7 @@ export const EVENTS = [
 
     competition: { start: "2026-12-16", end: "2027-01-14" },
 
-    whatsapp: { number: "+91 76390 75222", url: "https://wa.me/917639075222" },
     registrationUrl: "https://event.riochildrenshospital.com/",
-    cta: {
-      upcoming: { label: "Enquire on WhatsApp" },
-      active: { label: "Submit Your Kolam on WhatsApp", labelTa: "உங்கள் கோலத்தை வாட்ஸ்அப்பில் அனுப்புங்கள்" },
-    },
 
     prizes: [
       { rank: "1st Prize", label: "Refrigerator" },
