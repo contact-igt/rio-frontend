@@ -51,9 +51,13 @@ export default function SiteFooter() {
       <div className={styles.valuesBand}>
         <p className="values">TRUST • CARE • INNOVATION • COMPASSION • EXCELLENCE</p>
       </div>
-      <div className="wrap footer-bottom">
+      <div className={`wrap footer-bottom ${styles.bottom}`}>
         <span>© 2026 Rio Children's Hospital</span>
-        <span>Built by Invictus Global Tech</span>
+        <span className={styles.credit}>Powered by Invictus Global Tech Pvt Ltd</span>
+        <nav className={styles.legalLinks} aria-label="Legal">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+        </nav>
       </div>
     </footer>
   );
